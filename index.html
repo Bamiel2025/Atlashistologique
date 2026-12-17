@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo Histologie SVT — Cycle 4 × HistologyGuide.org</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 4l5 5-8 8-5-5 8-8z"/>
+            <path d="M12 14l-2 2"/>
+            <path d="M21 11a7 7 0 0 1-3 12H9"/>
+            <path d="M6 27h20"/>
+            <path d="M10 23h9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Labo Histologie — Cycle 4</h1>
+          <p>5e · 4e · 3e · Lames &amp; microscopie électronique <span>www.HistologyGuide.org</span></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="progress-pill" id="progressPill" title="Lames validées par mini-quiz">
+          <span aria-hidden="true">⭐</span>
+          <span id="progressText">0 / 33</span>
+        </div>
+        <button class="dys-btn" id="dysBtn" type="button" aria-pressed="false" title="Activer un affichage adapté pour une lecture plus confortable">
+          Aa Lecture facile
+        </button>
+      </div>
+    </div>
+
+    <nav class="wrap tabs" role="tablist" aria-label="Navigation principale">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="cycle4">
+        🔬 Lames du Cycle 4 <span class="tab-badge" id="badgeC4">33</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="quiz">
+        🎯 Quiz &amp; Défis
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="atlas">
+        📚 Tout Histology Guide <span class="tab-badge" id="badgeAtlas">…</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="lexprof">
+        📖 Lexique &amp; Prof
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap main-wrap">
+    <!-- ONGLET 1 : CYCLE 4 -->
+    <section class="panel active" id="panel-cycle4" role="tabpanel">
+      <div class="welcome-strip">
+        <div class="welcome-copy">
+          <h2>Observer le vivant à toutes les échelles</h2>
+          <p>Choisis ta classe ou un thème, ouvre le <b>microscope virtuel</b> et change d'objectif (<code>×4</code>, <code>×10</code>, <code>×40</code>, <code>⚡ ME</code>) pour découvrir les organes du programme.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="level-row" role="group" aria-label="Filtrer par niveau">
+          <button class="lvl-btn active" data-lvl="all">Tout le Cycle 4 (33)</button>
+          <button class="lvl-btn" data-lvl="5e">5e</button>
+          <button class="lvl-btn" data-lvl="4e">4e</button>
+          <button class="lvl-btn" data-lvl="3e">3e</button>
+
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input id="c4Search" type="search" placeholder="Chercher : respirer, cœur, muscle, neurone, ovule, microbe…" aria-label="Rechercher une lame du Cycle 4">
+            <button class="clear-btn" id="c4Clear" type="button" hidden aria-label="Effacer la recherche">✕</button>
+          </div>
+          <span class="result-count" id="c4Count">33 lames</span>
+        </div>
+
+        <div class="theme-chips" id="themeChips"></div>
+      </div>
+
+      <div class="c4-grid" id="c4Grid"></div>
+      <div class="empty-box" id="c4Empty" hidden>
+        <p>Aucune lame trouvée pour cette recherche.</p>
+        <button class="primary-btn" id="c4ResetFilters" type="button">Afficher toutes les lames</button>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : QUIZ & DEFIS -->
+    <section class="panel" id="panel-quiz" role="tabpanel">
+      <div class="quiz-shell">
+        <div class="quiz-header">
+          <div>
+            <h2>🎯 Quiz &amp; Défis d'observation</h2>
+            <p>Teste tes connaissances sur de vraies lames de laboratoire avant un contrôle ou le Brevet (8 questions).</p>
+          </div>
+          <div class="quiz-best" id="quizBestBox"></div>
+        </div>
+
+        <div class="quiz-controls">
+          <div class="ctrl-group">
+            <label for="quizMode">Mode de jeu</label>
+            <select id="quizMode">
+              <option value="visual">🔎 Reconnaître la lame à l'image</option>
+              <option value="course">🧠 Comprendre les notions du cours</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="quizLevel">Niveau</label>
+            <select id="quizLevel">
+              <option value="all">Tout le Cycle 4 (33 lames)</option>
+              <option value="5e">Programme de 5e</option>
+              <option value="4e">Programme de 4e</option>
+              <option value="3e">Programme de 3e</option>
+            </select>
+          </div>
+          <button class="primary-btn" id="startQuizBtn" type="button">Lancer une série (8 questions)</button>
+        </div>
+
+        <div id="quizStage"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : TOUT HISTOLOGY GUIDE -->
+    <section class="panel" id="panel-atlas" role="tabpanel">
+      <div class="atlas-head">
+        <div>
+          <h2>📚 Bibliothèque complète HistologyGuide.org</h2>
+          <p>L'intégralité des lames optiques (21 chapitres) et des clichés de microscopie électronique (19 chapitres) intégrés hors ligne avec l'aimable autorisation de l'Université du Minnesota.</p>
+        </div>
+        <div class="atlas-switch" role="group" aria-label="Type de collection">
+          <button class="switch-btn active" data-collection="slidebox" id="btnColSlidebox">
+            🔬 Boîte à lames optique <span id="cntSlidebox"></span>
+          </button>
+          <button class="switch-btn" data-collection="emAtlas" id="btnColEm">
+            ⚡ Microscopie électronique (EM) <span id="cntEm"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="atlas-toolbar">
+        <div class="search-wrap atlas-search">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input id="atlasSearch" type="search" placeholder="Chercher en français, anglais ou code (ex. rein, lung, MH-055a, EM-219…)" aria-label="Rechercher dans Histology Guide">
+          <button class="clear-btn" id="atlasClear" type="button" hidden aria-label="Effacer">✕</button>
+        </div>
+        <select id="atlasChapterSelect" class="chapter-select" aria-label="Choisir un chapitre"></select>
+        <span class="result-count" id="atlasCount"></span>
+      </div>
+
+      <div class="chapter-pills" id="atlasChapterPills"></div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+      <div class="atlas-more" id="atlasMoreBox" hidden>
+        <button class="secondary-btn" id="atlasMoreBtn" type="button">Afficher plus d'images</button>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : LEXIQUE & PROF -->
+    <section class="panel" id="panel-lexprof" role="tabpanel">
+      <div class="lexprof-grid">
+        <div class="card-panel">
+          <div class="panel-title-row">
+            <h2>📖 Lexique SVT Cycle 4</h2>
+            <span class="result-count" id="lexCount"></span>
+          </div>
+          <div class="search-wrap" style="margin-bottom:14px">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input id="lexSearch" type="search" placeholder="Chercher un mot : mitose, alvéole, synapse, glomérule…" aria-label="Chercher dans le lexique">
+          </div>
+          <div class="lex-list" id="lexList"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2>👩‍🏫 Espace Professeur &amp; Projection</h2>
+          <p class="muted-p">En salle de classe, activez le mode projection pour agrandir le microscope virtuel au tableau ou réinitialisez la progression entre deux groupes d'élèves.</p>
+
+          <div class="prof-actions">
+            <button class="secondary-btn" id="projModeBtn" type="button" aria-pressed="false">📽️ Mode projection classe</button>
+            <button class="danger-outline-btn" id="resetProgressBtn" type="button">↻ Réinitialiser la progression élève</button>
+          </div>
+          <p id="profFeedback" class="prof-feedback" aria-live="polite"></p>
+
+          <div class="credit-box">
+            <h3>🎓 Autorisation académique &amp; Citation</h3>
+            <p>Toutes les images histologiques et électroniques de cette application proviennent de <b><a href="https://www.histologyguide.org/" target="_blank" rel="noopener">www.HistologyGuide.org</a></b> et sont intégrées à des fins strictement pédagogiques et non commerciales avec l'autorisation écrite de :</p>
+            <blockquote>
+              « www.HistologyGuide.org, T. Clark Brelje and Robert L. Sorenson, School of Medicine, University of Minnesota, Minneapolis, MN »
+            </blockquote>
+            <p class="muted-p small">Chaque lame conserve un lien direct vers sa version zoomable haute résolution sur le site d'origine.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel" style="margin-top:20px">
+        <h2>📋 Correspondance Programme officiel Cycle 4 ↔ Lames (33 unités)</h2>
+        <div class="table-scroll">
+          <table class="bo-table">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Niveau</th>
+                <th>Thème</th>
+                <th>Lame / Unité d'observation</th>
+                <th>Notion clé</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="boTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Labo Histologie SVT — Cycle 4</strong> · Application pédagogique autonome hors ligne (0 dépendance externe)
+      </div>
+      <div>
+        Source des images : <a href="https://www.histologyguide.org/" target="_blank" rel="noopener">www.HistologyGuide.org</a>,
+        T. Clark Brelje &amp; Robert L. Sorenson, School of Medicine, University of Minnesota, Minneapolis, MN.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE 1 : MICROSCOPE VIRTUEL CYCLE 4 -->
+  <div class="modal" id="scopeModal" role="dialog" aria-modal="true" aria-labelledby="scopeTitle" hidden>
+    <div class="scope-sheet">
+      <div class="scope-header">
+        <div class="scope-title-block">
+          <div class="scope-badges">
+            <span class="lvl-pill" id="scopeLvl"></span>
+            <span class="theme-pill" id="scopeTheme"></span>
+          </div>
+          <h2 id="scopeTitle"></h2>
+        </div>
+        <div class="scope-nav">
+          <button class="icon-btn" id="scopePrev" type="button" title="Unité précédente">←</button>
+          <span class="scope-step" id="scopeStep"></span>
+          <button class="icon-btn" id="scopeNext" type="button" title="Unité suivante">→</button>
+          <button class="icon-btn close-btn" id="scopeClose" type="button" title="Fermer (Échap)">✕</button>
+        </div>
+      </div>
+
+      <div class="scope-body">
+        <!-- Scène optique sombre -->
+        <div class="optic-col">
+          <div class="turret-bar" id="turretBar" role="tablist" aria-label="Objectifs du microscope"></div>
+
+          <div class="optic-stage" id="opticStage">
+            <img id="scopeImg" alt="" draggable="false">
+
+            <div class="zoom-controls">
+              <button class="z-btn" id="zoomOutBtn" type="button" title="Dézoomer">−</button>
+              <span class="z-readout" id="zoomReadout">100 %</span>
+              <button class="z-btn" id="zoomInBtn" type="button" title="Zoomer">+</button>
+              <button class="z-btn" id="zoomResetBtn" type="button" title="Recentrer">↺</button>
+              <button class="z-btn" id="scopeFsBtn" type="button" title="Plein écran">⛶</button>
+            </div>
+
+            <div class="scale-hud" id="scaleHud" hidden>
+              <div class="scale-bar-line" id="scaleBarLine"></div>
+              <span id="scaleBarLabel">100 µm</span>
+            </div>
+          </div>
+
+          <div class="stage-caption" id="stageCaption"></div>
+
+          <div class="stage-attrib">
+            <span>Cliché : <b>www.HistologyGuide.org</b> (T. Clark Brelje &amp; R. L. Sorenson, Univ. of Minnesota)</span>
+            <span class="pan-tip">Astuce : molette ou glisser pour explorer</span>
+          </div>
+        </div>
+
+        <!-- Volet pédagogique élève -->
+        <div class="pedago-col">
+          <div class="pedago-box">
+            <h3>🧭 Visite guidée pas à pas</h3>
+            <div class="guide-steps" id="guideSteps"></div>
+          </div>
+
+          <div class="pedago-box cours-box">
+            <h3>💡 À retenir pour le cours</h3>
+            <p id="scopeCours"></p>
+          </div>
+
+          <div class="pedago-box mini-quiz-box" id="miniQuizBox"></div>
+
+          <div class="pedago-actions">
+            <button class="secondary-btn" id="scopePrintBtn" type="button">🖨️ Imprimer la fiche</button>
+            <a class="ext-btn" id="scopeHgLink" href="#" target="_blank" rel="noopener">🌐 Zoom infini sur HistologyGuide.org ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2 : LIGHTBOX BIBLIOTHÈQUE COMPLÈTE -->
+  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lb-sheet">
+      <div class="scope-header">
+        <div class="scope-title-block">
+          <div class="scope-badges">
+            <span class="code-pill" id="lbCode"></span>
+            <span class="theme-pill" id="lbChapter"></span>
+            <span class="color-pill" id="lbColorBadge" hidden>Colorisée (ME)</span>
+          </div>
+          <h2 id="lbTitle"></h2>
+          <p class="lb-en" id="lbEn"></p>
+        </div>
+        <div class="scope-nav">
+          <button class="icon-btn" id="lbPrev" type="button" title="Image précédente">←</button>
+          <span class="scope-step" id="lbStep"></span>
+          <button class="icon-btn" id="lbNext" type="button" title="Image suivante">→</button>
+          <button class="icon-btn close-btn" id="lbClose" type="button" title="Fermer (Échap)">✕</button>
+        </div>
+      </div>
+
+      <div class="lb-stage-wrap">
+        <div class="optic-stage lb-stage" id="lbStage">
+          <img id="lbImg" alt="" draggable="false">
+          <div class="zoom-controls">
+            <button class="z-btn" id="lbZoomOut" type="button">−</button>
+            <span class="z-readout" id="lbZoomReadout">100 %</span>
+            <button class="z-btn" id="lbZoomIn" type="button">+</button>
+            <button class="z-btn" id="lbZoomReset" type="button">↺</button>
+          </div>
+          <div class="scale-hud" id="lbScaleHud" hidden>
+            <div class="scale-bar-line" id="lbScaleBarLine"></div>
+            <span id="lbScaleBarLabel"></span>
+          </div>
+        </div>
+        <div class="lb-footer">
+          <span>Source : <b>www.HistologyGuide.org</b> — T. Clark Brelje &amp; Robert L. Sorenson, University of Minnesota</span>
+          <a class="ext-btn" id="lbHgLink" href="#" target="_blank" rel="noopener">🌐 Ouvrir le microscope zoomable sur HistologyGuide.org ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHE D'IMPRESSION PROPRE (VISIBLE UNIQUEMENT À L'IMPRESSION) -->
+  <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+  <script src="data/cycle4_data.js"></script>
+  <script src="data/hg_atlas_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
